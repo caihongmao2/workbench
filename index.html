@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#888888">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>个人工作台</title>
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22\u4e2a\u4eba\u5de5\u4f5c\u53f0%22%2C%20%22short_name%22%3A%20%22\u5de5\u4f5c\u53f0%22%2C%20%22description%22%3A%20%22\u6781\u7b80\u4e2a\u4eba\u5de5\u4f5c\u53f0%20-%20\u85cf\u4e66\u00b7\u5f85\u529e\u00b7\u5b66\u4e60%22%2C%20%22start_url%22%3A%20%22./index.html%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22orientation%22%3A%20%22portrait%22%2C%20%22background_color%22%3A%20%22#fafafa%22%2C%20%22theme_color%22%3A%20%22#888888%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22icon-192.png%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/png%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%2C%20%7B%22src%22%3A%20%22icon-512.png%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/png%22%2C%20%22purpose%22%3A%20%22any%20maskable%22%7D%5D%7D">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACYUlEQVR4nO3dUW6bQBRA0bTqar0ClsAKvN32y1IUpUmMmQF0z/lNLIE1902MDHl7AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPvp19AE8LMvy9+hjYK51XQ9ff7+PPgA4kgBI+3P0AXzmDFvjDO//7Cue8xnYAUgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApJ3ypvjv3O/3U91Y/Znb7bb7Te7V8x7JDkDaJXeAq02ZvVTPeyQ7AGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEi75IOxqo8IrJ73SHYA0i65A1xtyuylet4j2QFIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0k7z/fJlWU5/txP7Wtf18PVnByBNAAAAAAAAAAAAAAAAAADABRx+U3LRVw8AOMON4iXe7ImeefKFEOZwU/wkzz72xWNi5jBlBvvfQv5swj/zu+zjkv8o+8q+WsyPn5n+85gsA71fyFum+Kuv53s+Awyy9xS3K4whgAm2Tm9TfzwBDDBqWtsF9ieAwV6d4naBsQRAmgBIEwBpAiBNAIO9euXGlZ+xBDDAqCs3rgjtTwATbJ3ipv94Ahhk72lt+o/hTR3s4xT/yULe8hq28XXoyR6L+5n7ARjHZJlky+I2+cfzGWCSZxezxT+HN/kAngoBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJDzDwRGgcDH4j7OAAAAAElFTkSuQmCC">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAACYUlEQVR4nO3dUW6bQBRA0bTqar0ClsAKvN32y1IUpUmMmQF0z/lNLIE1902MDHl7AwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPvp19AE8LMvy9+hjYK51XQ9ff7+PPgA4kgBI+3P0AXzmDFvjDO//7Cue8xnYAUgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApJ3ypvjv3O/3U91Y/Znb7bb7Te7V8x7JDkDaJXeAq02ZvVTPeyQ7AGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEgTAGkCIE0ApAmANAGQJgDSBECaAEi75IOxqo8IrJ73SHYA0i65A1xtyuylet4j2QFIEwBpAiBNAKQJgDQBkCYA0gRAmgBIEwBpAiBNAKQJgDQBkCYA0k7z/fJlWU5/txP7Wtf18PVnByBNAAAAAAAAAAAAAAAAAADABRx+U3LRVw8AOMON4iXe7ImeefKFEOZwU/wkzz72xWNi5jBlBvvfQv5swj/zu+zjkv8o+8q+WsyPn5n+85gsA71fyFum+Kuv53s+Awyy9xS3K4whgAm2Tm9TfzwBDDBqWtsF9ieAwV6d4naBsQRAmgBIEwBpAiBNAIO9euXGlZ+xBDDAqCs3rgjtTwATbJ3ipv94Ahhk72lt+o/hTR3s4xT/yULe8hq28XXoyR6L+5n7ARjHZJlky+I2+cfzGWCSZxezxT+HN/kAngoBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJDzDwRGgcDH4j7OAAAAAElFTkSuQmCC">
+<style>
+/* ========== 全局变量 · 简约灰系 ========== */
+:root{
+  --bg:#fafafa; --surface:#ffffff; --surface-2:#f4f4f4;
+  --text:#2a2a2a; --text-2:#666; --text-3:#999; --text-4:#ccc;
+  --line:#e8e8e8; --line-2:#f0f0f0;
+  --accent:#6a6a6a; --accent-bg:#f0f0f0;
+  --urgent:#c44; --urgent-bg:#fdf0f0;
+  --done:#bbb; --green:#7a9a7a; --green-bg:#f0f6f0;
+  --blue:#6a8aaa; --blue-bg:#f0f4f8;
+  --radius:12px; --radius-sm:8px;
+  --shadow:0 1px 3px rgba(0,0,0,.05);
+  --safe-top:env(safe-area-inset-top,0px);
+  --safe-bottom:env(safe-area-inset-bottom,0px);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+  background:var(--bg);color:var(--text);font-size:15px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow:hidden;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit;border:none;outline:none;background:none}
+ul{list-style:none}
+
+/* ========== 顶部栏 ========== */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:calc(var(--safe-top) + 12px) 20px 12px;
+  background:var(--surface);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.topbar h1{font-size:18px;font-weight:600;letter-spacing:.5px}
+.topbar .top-date{font-size:12px;color:var(--text-3);margin-top:2px}
+.topbar .top-right{display:flex;gap:8px}
+.icon-btn{width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:50%;color:var(--text-2)}
+.icon-btn:active{background:var(--surface-2)}
+
+/* ========== 主内容区 ========== */
+.app-body{
+  padding-top:calc(var(--safe-top) + 62px);
+  padding-bottom:calc(62px + var(--safe-bottom));
+  height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+}
+.page{display:none;padding:16px}
+.page.active{display:block}
+
+/* ========== 卡片 ========== */
+.card{
+  background:var(--surface);border-radius:var(--radius);padding:16px;
+  margin-bottom:12px;box-shadow:var(--shadow);
+}
+.card-title{font-size:14px;font-weight:600;color:var(--text);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.card-title .ic{width:18px;height:18px;flex-shrink:0}
+.card-title .count{font-size:12px;color:var(--text-3);font-weight:400;margin-left:auto;background:var(--surface-2);padding:2px 8px;border-radius:10px}
+
+/* ========== 待办列表 ========== */
+.todo-item{
+  display:flex;align-items:flex-start;gap:12px;padding:12px 0;
+  border-bottom:1px solid var(--line-2);
+}
+.todo-item:last-child{border-bottom:none}
+.todo-check{
+  width:22px;height:22px;border:2px solid var(--text-4);border-radius:50%;
+  flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.todo-check.done{border-color:var(--green);background:var(--green)}
+.todo-check.done svg{display:block}
+.todo-check svg{display:none;width:12px;height:12px;color:#fff}
+.todo-content{flex:1;min-width:0}
+.todo-text{font-size:15px;word-break:break-word}
+.todo-item.done .todo-text{color:var(--done);text-decoration:line-through}
+.todo-meta{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:4px;color:var(--text-2);background:var(--surface-2)}
+.tag.urgent{color:var(--urgent);background:var(--urgent-bg)}
+.tag.cat{color:var(--blue);background:var(--blue-bg)}
+.todo-del{color:var(--text-4);padding:4px;flex-shrink:0}
+.todo-del:active{color:var(--urgent)}
+
+/* ========== 新增输入 ========== */
+.add-row{display:flex;gap:8px;margin-top:12px}
+.add-input{
+  flex:1;padding:10px 14px;background:var(--surface-2);border-radius:var(--radius-sm);
+  font-size:14px;
+}
+.add-btn{
+  padding:10px 16px;background:var(--accent);color:#fff;border-radius:var(--radius-sm);
+  font-size:14px;font-weight:500;
+}
+.add-btn:active{opacity:.8}
+
+/* ========== 分类选择条 ========== */
+.filter-bar{display:flex;gap:6px;overflow-x:auto;padding:4px 0 12px;-webkit-overflow-scrolling:touch}
+.filter-bar::-webkit-scrollbar{display:none}
+.filter-chip{
+  padding:6px 14px;border-radius:16px;font-size:13px;white-space:nowrap;
+  background:var(--surface);border:1px solid var(--line);color:var(--text-2);
+}
+.filter-chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+/* ========== 紧急标记 ========== */
+.urgent-toggle{
+  display:inline-flex;align-items:center;gap:4px;font-size:12px;color:var(--text-3);
+  margin-top:6px;padding:4px 10px;border:1px solid var(--line);border-radius:14px;
+}
+.urgent-toggle.on{color:var(--urgent);border-color:var(--urgent)}
+
+/* ========== 藏书模块 ========== */
+.book-item{
+  display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-2);
+}
+.book-item:last-child{border-bottom:none}
+.book-spine{
+  width:4px;border-radius:2px;flex-shrink:0;background:var(--accent);
+}
+.book-info{flex:1;min-width:0}
+.book-title{font-size:15px;font-weight:500;word-break:break-word}
+.book-sub{font-size:12px;color:var(--text-3);margin-top:2px}
+.progress-bar{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.progress-fill{height:100%;background:var(--green);border-radius:2px;transition:width .3s}
+.progress-text{font-size:11px;color:var(--text-3);margin-top:4px;display:flex;justify-content:space-between}
+
+/* ========== 技能卡片 ========== */
+.skill-card{margin-bottom:10px}
+.skill-head{display:flex;align-items:center;justify-content:space-between}
+.skill-name{font-size:15px;font-weight:500;display:flex;align-items:center;gap:8px}
+.skill-dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.skill-meta{font-size:12px;color:var(--text-3)}
+.skill-actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.skill-btn{
+  padding:6px 12px;font-size:12px;border-radius:var(--radius-sm);
+  background:var(--surface-2);color:var(--text-2);
+}
+.skill-btn:active{background:var(--accent-bg)}
+.skill-log{font-size:12px;color:var(--text-3);margin-top:8px;line-height:1.8}
+
+/* ========== 图书馆条目 ========== */
+.library-section{margin-bottom:16px}
+.library-section-title{
+  font-size:13px;font-weight:600;color:var(--text-2);padding:8px 0;
+  border-bottom:1px solid var(--line);margin-bottom:8px;display:flex;align-items:center;gap:6px;
+}
+.guide-block{padding:10px 0;border-bottom:1px solid var(--line-2)}
+.guide-block:last-child{border-bottom:none}
+.guide-label{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:4px}
+.guide-content{font-size:14px;color:var(--text);line-height:1.7}
+.guide-content ul{padding-left:16px}
+.guide-content li{margin:2px 0}
+
+/* ========== 弹窗 ========== */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:200;
+  display:none;align-items:flex-end;justify-content:center;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:var(--surface);width:100%;max-width:500px;border-radius:20px 20px 0 0;
+  padding:20px;padding-bottom:calc(20px + var(--safe-bottom));
+  max-height:80vh;overflow-y:auto;animation:slideUp .3s;
+}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-title{font-size:17px;font-weight:600;margin-bottom:16px;text-align:center}
+.modal-field{margin-bottom:14px}
+.modal-field label{display:block;font-size:13px;color:var(--text-2);margin-bottom:6px}
+.modal-field input,.modal-field textarea,.modal-field select{
+  width:100%;padding:10px 14px;background:var(--surface-2);border-radius:var(--radius-sm);
+  font-size:14px;
+}
+.modal-field textarea{resize:vertical;min-height:80px;line-height:1.6}
+.modal-actions{display:flex;gap:10px;margin-top:8px}
+.modal-btn{flex:1;padding:12px;border-radius:var(--radius-sm);font-size:15px;font-weight:500;text-align:center}
+.modal-btn.primary{background:var(--accent);color:#fff}
+.modal-btn.cancel{background:var(--surface-2);color:var(--text-2)}
+
+/* ========== 底部导航 ========== */
+.tabbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:100;
+  background:var(--surface);border-top:1px solid var(--line);
+  display:flex;padding-bottom:var(--safe-bottom);
+}
+.tab-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;
+  padding:8px 0;color:var(--text-3);font-size:11px;
+}
+.tab-item.active{color:var(--text)}
+.tab-item svg{width:22px;height:22px}
+
+/* ========== 提醒弹窗 ========== */
+.reminder-popup{
+  position:fixed;top:calc(var(--safe-top) + 60px);left:50%;transform:translateX(-50%);
+  z-index:300;background:var(--text);color:#fff;padding:14px 20px;border-radius:var(--radius);
+  box-shadow:0 4px 20px rgba(0,0,0,.2);max-width:90%;display:none;animation:fadeIn .3s;
+}
+.reminder-popup.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* ========== 空状态 ========== */
+.empty{text-align:center;padding:40px 20px;color:var(--text-4)}
+.empty svg{width:48px;height:48px;margin-bottom:12px;opacity:.4}
+
+/* ========== Toast ========== */
+.toast{
+  position:fixed;bottom:calc(80px + var(--safe-bottom));left:50%;transform:translateX(-50%);
+  background:var(--text);color:#fff;padding:10px 20px;border-radius:20px;
+  font-size:13px;z-index:300;opacity:0;transition:opacity .3s;pointer-events:none;
+}
+.toast.show{opacity:1}
+
+/* ========== 隐私页 ========== */
+.privacy-content{font-size:14px;line-height:1.8;color:var(--text-2)}
+.privacy-content p{margin-bottom:10px}
+.privacy-content strong{color:var(--text)}
+
+/* ========== 小标题 ========== */
+.section-head{font-size:13px;color:var(--text-3);margin:16px 0 8px;font-weight:500}
+
+/* ========== 选择按钮组 ========== */
+.chip-group{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  padding:6px 12px;border-radius:14px;font-size:12px;
+  background:var(--surface-2);color:var(--text-2);
+}
+.chip.active{background:var(--accent);color:#fff}
+
+/* ========== 笔记列表 ========== */
+.note-item{padding:10px 0;border-bottom:1px solid var(--line-2)}
+.note-item:last-child{border-bottom:none}
+.note-date{font-size:11px;color:var(--text-4);margin-bottom:4px}
+.note-text{font-size:14px;line-height:1.6;color:var(--text)}
+.note-del{font-size:12px;color:var(--text-4);margin-top:4px}
+
+/* ========== 章节标记 ========== */
+.chapter-list{margin-top:8px}
+.chapter-item{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;color:var(--text-2)}
+.chapter-check{width:18px;height:18px;border:1.5px solid var(--text-4);border-radius:4px;flex-shrink:0}
+.chapter-check.done{background:var(--green);border-color:var(--green);color:#fff;display:flex;align-items:center;justify-content:center}
+.chapter-check.done::after{content:'';width:8px;height:4px;border:1.5px solid #fff;border-top:none;border-right:none;transform:rotate(-45deg);margin-top:-2px}
+.chapter-item.done{color:var(--done);text-decoration:line-through}
+
+/* ========== 信息黑名单 ========== */
+.blacklist-item{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid var(--line-2);
+}
+.blacklist-item:last-child{border-bottom:none}
+.bl-name{font-size:14px}
+.bl-reason{font-size:12px;color:var(--text-3);margin-top:2px}
+</style>
+</head>
+<body>
+
+<!-- 顶部栏 -->
+<div class="topbar">
+  <div>
+    <h1 id="pageTitle">当日待办</h1>
+    <div class="top-date" id="topDate"></div>
+  </div>
+  <div class="top-right">
+    <button class="icon-btn" onclick="openPrivacy()" title="隐私">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="20" height="20"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- 主内容 -->
+<div class="app-body">
+  <!-- 页面1: 当日待办 -->
+  <div class="page active" id="page-todo"></div>
+  <!-- 页面2: 次日提醒 -->
+  <div class="page" id="page-tomorrow"></div>
+  <!-- 页面3: 藏书重读 -->
+  <div class="page" id="page-books"></div>
+  <!-- 页面4: 技能学习 -->
+  <div class="page" id="page-skills"></div>
+  <!-- 页面5: 微型图书馆 -->
+  <div class="page" id="page-library"></div>
+</div>
+
+<!-- 底部导航 -->
+<div class="tabbar" id="tabbar"></div>
+
+<!-- 弹窗容器 -->
+<div id="modalContainer"></div>
+<div class="reminder-popup" id="reminderPopup"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+ * 个人工作台 · 核心逻辑
+ * 全部数据 localStorage 本地存储，不上传任何服务器
+ * ============================================================ */
+
+// ========== SVG 图标库（灰色线性）==========
+const ICONS = {
+  todo: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10l2 2 4-4M8 16h8"/></svg>',
+  bell: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 16v-5a6 6 0 10-12 0v5l-2 2h16l-2-2z"/><path d="M10 20a2 2 0 004 0"/></svg>',
+  book: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h7a2 2 0 012 2v14a1 1 0 00-1-1H4V4z"/><path d="M20 4h-7a2 2 0 00-2 2v14a1 1 0 011-1h8V4z"/></svg>',
+  skill: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.5 5 5.5.8-4 3.8.9 5.4L12 14.5 7.1 17l.9-5.4-4-3.8 5.5-.8L12 2z"/></svg>',
+  library: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/><path d="M7 3v18M17 3v18"/></svg>',
+  check: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg>',
+  plus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+  trash: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M8 6V4a1 1 0 011-1h6a1 1 0 011 1v2M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/></svg>',
+  shield: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/></svg>',
+  edit: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>',
+  note: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8l-6-6z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>',
+};
+
+// ========== 底部导航配置 ==========
+const TABS = [
+  { id:'todo',    label:'待办', icon:ICONS.todo },
+  { id:'tomorrow',label:'提醒', icon:ICONS.bell },
+  { id:'books',   label:'藏书', icon:ICONS.book },
+  { id:'skills',  label:'技能', icon:ICONS.skill },
+  { id:'library', label:'馆',   icon:ICONS.library },
+];
+
+// ========== 待办分类 ==========
+const TODO_CATS = ['内勤报单','物流对接','数据核对','日报汇总','其他'];
+
+// ========== 藏书9大分类 ==========
+const BOOK_CATS = [
+  '心理学·心灵成长',
+  '诗歌·文学审美',
+  '经典小说·社科传记',
+  '绘画·动画·书法艺术',
+  '天文·自然科普',
+  '大佬认知·传记',
+  '写作表达提升',
+  '摄影·视觉审美',
+  '自然生命认知',
+];
+
+// ========== 技能7项 ==========
+const SKILLS = [
+  { id:'s1', name:'内勤办公优化', color:'#6a8aaa' },
+  { id:'s2', name:'AI工具实操',   color:'#7a9a7a' },
+  { id:'s3', name:'书法字帖临摹', color:'#9a7a6a' },
+  { id:'s4', name:'绘画基础',     color:'#8a7a9a' },
+  { id:'s5', name:'手机摄影剪辑', color:'#6a9a9a' },
+  { id:'s6', name:'中文写作表达', color:'#9a8a6a' },
+  { id:'s7', name:'信息极简筛选', color:'#7a7a7a' },
+];
+
+// ========== 数据存储层 ==========
+const Store = {
+  get(key, def){
+    try{ const v = localStorage.getItem('wb_'+key); return v ? JSON.parse(v) : def; }
+    catch(e){ return def; }
+  },
+  set(key, val){ localStorage.setItem('wb_'+key, JSON.stringify(val)); },
+  remove(key){ localStorage.removeItem('wb_'+key); }
+};
+
+// 初始化默认数据
+function initData(){
+  if(!Store.get('todos')) Store.set('todos', []);
+  if(!Store.get('tomorrows')) Store.set('tomorrows', []);
+  if(!Store.get('books')) Store.set('books', getDefaultBooks());
+  if(!Store.get('skills')) Store.set('skills', getDefaultSkillProgress());
+  if(!Store.get('privacy_ok')) Store.set('privacy_ok', false);
+}
+
+// ========== 默认藏书示例（用户可自行增删）==========
+function getDefaultBooks(){
+  const books = [];
+  const cats = BOOK_CATS;
+  // 为每个分类预设2本示例条目，用户可自行修改替换为实际藏书
+  const samples = [
+    [['心理学·心灵成长','被讨厌的勇气','岸见一郎'],['心理学·心灵成长','蛤蟆先生去看心理医生','罗伯特·戴博德']],
+    [['诗歌·文学审美','飞鸟集','泰戈尔'],['诗歌·文学审美','海子诗全集','海子']],
+    [['经典小说·社科传记','百年孤独','加西亚·马尔克斯'],['经典小说·社科传记','人类简史','尤瓦尔·赫拉利']],
+    [['绘画·动画·书法艺术','伯里曼人体结构','伯里曼'],['绘画·动画·书法艺术','书法没有秘密','寇克让']],
+    [['天文·自然科普','果壳中的宇宙','霍金'],['天文·自然科普','寂静的春天','蕾切尔·卡逊']],
+    [['大佬认知·传记','乔布斯传','沃尔特·艾萨克森'],['大佬认知·传记','纳瓦尔宝典','埃里克·乔根森']],
+    [['写作表达提升','怎样写作','斯特龙克'],['写作表达提升','文心','夏丏尊·叶圣陶']],
+    [['摄影·视觉审美','摄影的艺术','布鲁斯·巴恩博'],['摄影·视觉审美','论摄影','苏珊·桑塔格']],
+    [['自然生命认知','万物简史','比尔·布莱森'],['自然生命认知','所罗门王的指环','康拉德·洛伦兹']],
+  ];
+  samples.forEach((pair, i) => {
+    pair.forEach(b => {
+      books.push({
+        id: 'b'+Date.now()+'_'+Math.random().toString(36).slice(2,7),
+        title: b[1], author: b[2], category: b[0],
+        totalChapters: 0, // 0表示未设置
+        readChapters: 0,
+        progress: 0, // 百分比 0-100
+        notes: [],
+        chapters: [], // 章节名列表
+        doneChapters: [], // 已完成章节索引
+        addedAt: Date.now(),
+      });
+    });
+  });
+  return books;
+}
+
+function getDefaultSkillProgress(){
+  return SKILLS.map(s => ({
+    id: s.id, name: s.name, color: s.color,
+    totalSessions: 0, logs: [], // logs: [{date, note}]
+    lastDate: null,
+  }));
+}
+
+// ========== 当前状态 ==========
+let currentPage = 'todo';
+let currentBookFilter = '全部';
+let currentTodoFilter = '全部';
+
+// ========== 日期工具 ==========
+function todayStr(){
+  const d = new Date();
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function tomorrowStr(){
+  const d = new Date(); d.setDate(d.getDate()+1);
+  return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function fmtDate(ts){
+  const d = new Date(ts);
+  return (d.getMonth()+1)+'月'+d.getDate()+'日 '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+}
+function fmtTime(h, m){
+  return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');
+}
+function weekDay(){
+  const w = ['日','一','二','三','四','五','六'][new Date().getDay()];
+  const d = new Date();
+  return (d.getMonth()+1)+'月'+d.getDate()+'日 周'+w;
+}
+
+// ========== Toast ==========
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg; el.classList.add('show');
+  clearTimeout(el._t); el._t = setTimeout(()=>el.classList.remove('show'), 2000);
+}
+
+// ========== 页面渲染路由 ==========
+function renderPage(pageId){
+  currentPage = pageId;
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+pageId).classList.add('active');
+  // 更新标题
+  const titles = { todo:'当日待办', tomorrow:'次日提醒', books:'藏书重读', skills:'技能学习', library:'微型图书馆' };
+  document.getElementById('pageTitle').textContent = titles[pageId];
+  // 更新底部高亮
+  document.querySelectorAll('.tab-item').forEach((t,i)=>t.classList.toggle('active', TABS[i].id===pageId));
+  // 渲染内容
+  const fn = { todo:renderTodo, tomorrow:renderTomorrow, books:renderBooks, skills:renderSkills, library:renderLibrary }[pageId];
+  fn();
+  // 滚动到顶
+  document.querySelector('.app-body').scrollTop = 0;
+}
+
+// ============================================================
+ // 页面1: 当日待办
+// ============================================================
+function renderTodo(){
+  const todos = Store.get('todos', []);
+  const container = document.getElementById('page-todo');
+
+  // 分类筛选
+  let filterBar = '<div class="filter-bar"><button class="filter-chip '+(currentTodoFilter==='全部'?'active':'')+'" onclick="setTodoFilter(\'全部\')">全部</button>';
+  TODO_CATS.forEach(c => {
+    filterBar += '<button class="filter-chip '+(currentTodoFilter===c?'active':'')+'" onclick="setTodoFilter(\''+c+'\')">'+c+'</button>';
+  });
+  filterBar += '</div>';
+
+  // 待办列表
+  let listHtml = '';
+  const filtered = currentTodoFilter==='全部' ? todos : todos.filter(t=>t.cat===currentTodoFilter);
+  const sorted = filtered.sort((a,b)=>{
+    if(a.done !== b.done) return a.done ? 1 : -1;
+    if(a.urgent !== b.urgent) return a.urgent ? -1 : 1;
+    return b.createdAt - a.createdAt;
+  });
+
+  if(sorted.length === 0){
+    listHtml = '<div class="empty">'+ICONS.todo.replace('width=','x=').replace('x=','width=')+'<div>暂无待办事项</div><div style="font-size:12px;margin-top:4px">点击下方添加</div></div>';
+    listHtml = '<div class="empty"><div style="font-size:28px;margin-bottom:8px">○</div><div>暂无待办事项</div><div style="font-size:12px;margin-top:4px">在下方输入框添加</div></div>';
+  } else {
+    sorted.forEach(t => {
+      listHtml += `
+        <div class="todo-item ${t.done?'done':''}">
+          <div class="todo-check ${t.done?'done':''}" onclick="toggleTodo('${t.id}')">
+            ${ICONS.check}
+          </div>
+          <div class="todo-content">
+            <div class="todo-text">${esc(t.text)}</div>
+            <div class="todo-meta">
+              ${t.cat ? `<span class="tag cat">${t.cat}</span>` : ''}
+              ${t.urgent ? `<span class="tag urgent">紧急</span>` : ''}
+            </div>
+          </div>
+          <button class="todo-del" onclick="delTodo('${t.id}')">${ICONS.trash}</button>
+        </div>`;
+    });
+  }
+
+  // 统计
+  const undone = todos.filter(t=>!t.done).length;
+  const urgentCount = todos.filter(t=>t.urgent&&!t.done).length;
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="card-title">${ICONS.todo}今日待办
+        <span class="count">待办 ${undone}${urgentCount?' · 紧急 '+urgentCount:''}</span>
+      </div>
+      ${filterBar}
+      ${listHtml}
+      <div class="add-row">
+        <input class="add-input" id="todoInput" placeholder="输入事项后回车…" onkeydown="if(event.key==='Enter')addTodo()">
+        <button class="add-btn" onclick="showAddTodoModal()">详细</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">${ICONS.bell}快捷添加</div>
+      <div class="chip-group">
+        ${TODO_CATS.map(c=>`<button class="chip" onclick="quickAddTodo('${c}')">${c}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function setTodoFilter(c){ currentTodoFilter = c; renderTodo(); }
+
+function quickAddTodo(cat){
+  const text = cat+' - 待填写';
+  const todos = Store.get('todos', []);
+  todos.push({ id:'t_'+Date.now(), text:'', cat, urgent:false, done:false, createdAt:Date.now() });
+  // 弹出编辑
+  showAddTodoModal({cat});
+}
+
+function addTodo(){
+  const input = document.getElementById('todoInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const todos = Store.get('todos', []);
+  todos.push({ id:'t_'+Date.now(), text, cat:'', urgent:false, done:false, createdAt:Date.now() });
+  Store.set('todos', todos);
+  toast('已添加');
+  renderTodo();
+}
+
+function toggleTodo(id){
+  const todos = Store.get('todos', []);
+  const t = todos.find(x=>x.id===id);
+  if(t){ t.done = !t.done; Store.set('todos', todos); renderTodo(); }
+}
+
+function delTodo(id){
+  let todos = Store.get('todos', []);
+  todos = todos.filter(t=>t.id!==id);
+  Store.set('todos', todos);
+  renderTodo();
+}
+
+function showAddTodoModal(prefill){
+  const todos = Store.get('todos', []);
+  const modal = `
+    <div class="modal-mask show" id="todoModal" onclick="if(event.target===this)closeModal('todoModal')">
+      <div class="modal">
+        <div class="modal-title">添加待办</div>
+        <div class="modal-field">
+          <label>事项内容</label>
+          <textarea id="m_todoText" placeholder="如：完成XX报单 / 联系物流确认到货 / 核对销售数据…"></textarea>
+        </div>
+        <div class="modal-field">
+          <label>分类</label>
+          <div class="chip-group" id="m_todoCat">
+            ${TODO_CATS.map((c,i)=>`<button class="chip ${prefill&&prefill.cat===c?'active':''}" onclick="pickChip(this)">${c}</button>`).join('')}
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>优先级</label>
+          <button class="urgent-toggle" id="m_todoUrgent" onclick="this.classList.toggle('on')">标记为紧急</button>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" onclick="closeModal('todoModal')">取消</button>
+          <button class="modal-btn primary" onclick="submitTodoModal()">保存</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+function submitTodoModal(){
+  const text = document.getElementById('m_todoText').value.trim();
+  if(!text){ toast('请输入事项内容'); return; }
+  const catEl = document.querySelector('#m_todoCat .chip.active');
+  const cat = catEl ? catEl.textContent : '';
+  const urgent = document.getElementById('m_todoUrgent').classList.contains('on');
+  const todos = Store.get('todos', []);
+  todos.push({ id:'t_'+Date.now(), text, cat, urgent, done:false, createdAt:Date.now() });
+  Store.set('todos', todos);
+  closeModal('todoModal');
+  toast('已添加');
+  renderTodo();
+}
+
+function pickChip(el){
+  el.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ============================================================
+ // 页面2: 次日提醒
+// ============================================================
+function renderTomorrow(){
+  const items = Store.get('tomorrows', []);
+  const container = document.getElementById('page-tomorrow');
+  let listHtml = '';
+  const sorted = items.sort((a,b)=> (a.hour*60+a.min) - (b.hour*60+b.min));
+
+  if(sorted.length === 0){
+    listHtml = '<div class="empty"><div style="font-size:28px;margin-bottom:8px">○</div><div>暂无次日提醒</div><div style="font-size:12px;margin-top:4px">预设明日工作事项</div></div>';
+  } else {
+    sorted.forEach(t => {
+      listHtml += `
+        <div class="todo-item">
+          <div style="width:44px;flex-shrink:0;text-align:center">
+            <div style="font-size:16px;font-weight:600">${fmtTime(t.hour,t.min)}</div>
+            <div style="font-size:10px;color:var(--text-4)">${t.done?'已提醒':'待提醒'}</div>
+          </div>
+          <div class="todo-content">
+            <div class="todo-text">${esc(t.text)}</div>
+            ${t.note?`<div style="font-size:12px;color:var(--text-3);margin-top:2px">${esc(t.note)}</div>`:''}
+          </div>
+          <button class="todo-del" onclick="delTomorrow('${t.id}')">${ICONS.trash}</button>
+        </div>`;
+    });
+  }
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="card-title">${ICONS.bell}明日工作提醒
+        <span class="count">${sorted.length} 项</span>
+      </div>
+      ${listHtml}
+      <div class="add-row">
+        <button class="add-btn" style="flex:1" onclick="showAddTomorrowModal()">+ 添加明日提醒</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">${ICONS.bell}说明</div>
+      <div style="font-size:13px;color:var(--text-2);line-height:1.7">
+        · 添加后将在指定时间弹出提醒<br>
+        · 应用需保持后台运行或前台打开<br>
+        · 次日 00:00 后自动转入提醒检查<br>
+        · 所有数据仅存于本地
+      </div>
+    </div>
+  `;
+}
+
+function showAddTomorrowModal(){
+  const modal = `
+    <div class="modal-mask show" id="tmModal" onclick="if(event.target===this)closeModal('tmModal')">
+      <div class="modal">
+        <div class="modal-title">添加明日提醒</div>
+        <div class="modal-field">
+          <label>事项内容</label>
+          <textarea id="m_tmText" placeholder="如：上午9点核对报单 / 下午联系物流取件…"></textarea>
+        </div>
+        <div class="modal-field">
+          <label>提醒时间</label>
+          <div style="display:flex;gap:10px;align-items:center">
+            <input type="number" id="m_tmHour" min="0" max="23" value="9" style="width:60px;text-align:center;background:var(--surface-2);padding:10px;border-radius:8px"> 时
+            <input type="number" id="m_tmMin" min="0" max="59" value="0" style="width:60px;text-align:center;background:var(--surface-2);padding:10px;border-radius:8px"> 分
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>备注（可选）</label>
+          <input id="m_tmNote" placeholder="补充信息…">
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" onclick="closeModal('tmModal')">取消</button>
+          <button class="modal-btn primary" onclick="submitTomorrow()">保存</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+function submitTomorrow(){
+  const text = document.getElementById('m_tmText').value.trim();
+  if(!text){ toast('请输入事项内容'); return; }
+  const hour = parseInt(document.getElementById('m_tmHour').value) || 9;
+  const min = parseInt(document.getElementById('m_tmMin').value) || 0;
+  const note = document.getElementById('m_tmNote').value.trim();
+  const items = Store.get('tomorrows', []);
+  items.push({ id:'tm_'+Date.now(), text, hour, min, note, done:false, triggered:false });
+  Store.set('tomorrows', items);
+  closeModal('tmModal');
+  toast('已添加，明日'+fmtTime(hour,min)+'提醒');
+  renderTomorrow();
+  // 设置提醒检查
+  scheduleReminderCheck();
+}
+
+function delTomorrow(id){
+  let items = Store.get('tomorrows', []);
+  items = items.filter(t=>t.id!==id);
+  Store.set('tomorrows', items);
+  renderTomorrow();
+}
+
+// 提醒检查定时器
+let reminderTimer = null;
+function scheduleReminderCheck(){
+  if(reminderTimer) clearInterval(reminderTimer);
+  reminderTimer = setInterval(checkReminders, 30000); // 每30秒检查
+  checkReminders(); // 立即检查一次
+}
+
+function checkReminders(){
+  const items = Store.get('tomorrows', []);
+  const now = new Date();
+  let changed = false;
+  items.forEach(t => {
+    if(t.triggered) return;
+    // 当时间到达时触发
+    if(now.getHours() === t.hour && now.getMinutes() === t.min){
+      t.triggered = true;
+      changed = true;
+      showReminderPopup(t.text);
+    }
+  });
+  if(changed) Store.set('tomorrows', items);
+}
+
+function showReminderPopup(text){
+  const el = document.getElementById('reminderPopup');
+  el.innerHTML = '<strong>⏰ 提醒</strong><br>'+esc(text);
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 10000);
+  // 尝试系统通知
+  if('Notification' in window && Notification.permission === 'granted'){
+    new Notification('工作提醒', { body: text });
+  }
+}
+
+// ============================================================
+ // 页面3: 藏书重读计划
+// ============================================================
+function renderBooks(){
+  const books = Store.get('books', []);
+  const container = document.getElementById('page-books');
+
+  // 分类筛选
+  let filterBar = '<div class="filter-bar"><button class="filter-chip '+(currentBookFilter==='全部'?'active':'')+'" onclick="setBookFilter(\'全部\')">全部 ('+books.length+')</button>';
+  BOOK_CATS.forEach(c => {
+    const count = books.filter(b=>b.category===c).length;
+    if(count > 0){
+      filterBar += '<button class="filter-chip '+(currentBookFilter===c?'active':'')+'" onclick="setBookFilter(\''+c.replace(/'/g,"\\'")+'\')">'+c.split('·')[0].split('·')[0]+' ('+count+')</button>';
+    }
+  });
+  filterBar += '</div>';
+
+  // 书籍列表
+  let listHtml = '';
+  const filtered = currentBookFilter==='全部' ? books : books.filter(b=>b.category===currentBookFilter);
+
+  if(filtered.length === 0){
+    listHtml = '<div class="empty"><div style="font-size:28px;margin-bottom:8px">○</div><div>该分类暂无书籍</div><div style="font-size:12px;margin-top:4px">点击下方添加你的实体藏书</div></div>';
+  } else {
+    filtered.forEach(b => {
+      listHtml += `
+        <div class="book-item" onclick="showBookDetail('${b.id}')">
+          <div class="book-spine"></div>
+          <div class="book-info">
+            <div class="book-title">${esc(b.title)}</div>
+            <div class="book-sub">${esc(b.author)} · ${b.category.split('·')[0]}</div>
+            <div class="progress-bar"><div class="progress-fill" style="width:${b.progress}%"></div></div>
+            <div class="progress-text">
+              <span>进度 ${b.progress}%</span>
+              <span>${b.doneChapters.length}/${b.chapters.length||'?'} 章</span>
+            </div>
+          </div>
+        </div>`;
+    });
+  }
+
+  container.innerHTML = `
+    <div class="card">
+      <div class="card-title">${ICONS.book}我的藏书
+        <span class="count">${books.length} 本</span>
+      </div>
+      ${filterBar}
+      ${listHtml}
+      <div class="add-row">
+        <button class="add-btn" style="flex:1" onclick="showAddBookModal()">+ 添加实体书</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">${ICONS.book}阅读统计</div>
+      <div style="font-size:13px;color:var(--text-2);line-height:1.8">
+        ${BOOK_CATS.map(c=>{
+          const total = books.filter(b=>b.category===c).length;
+          const avg = total ? Math.round(books.filter(b=>b.category===c).reduce((s,b)=>s+b.progress,0)/total) : 0;
+          return `<div style="display:flex;justify-content:space-between;padding:3px 0"><span>${c.split('·')[0]}</span><span style="color:var(--text-3)">${total}本 · 均进度${avg}%</span></div>`;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function setBookFilter(c){ currentBookFilter = c; renderBooks(); }
+
+function showAddBookModal(){
+  const modal = `
+    <div class="modal-mask show" id="bookModal" onclick="if(event.target===this)closeModal('bookModal')">
+      <div class="modal">
+        <div class="modal-title">添加实体书</div>
+        <div class="modal-field">
+          <label>书名</label>
+          <input id="m_bookTitle" placeholder="如：百年孤独">
+        </div>
+        <div class="modal-field">
+          <label>作者</label>
+          <input id="m_bookAuthor" placeholder="如：加西亚·马尔克斯">
+        </div>
+        <div class="modal-field">
+          <label>分类</label>
+          <div class="chip-group" id="m_bookCat">
+            ${BOOK_CATS.map(c=>`<button class="chip" onclick="pickChip(this)">${c}</button>`).join('')}
+          </div>
+        </div>
+        <div class="modal-field">
+          <label>总章节（可选，设为0表示未设置）</label>
+          <input type="number" id="m_bookChapters" value="0" min="0">
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" onclick="closeModal('bookModal')">取消</button>
+          <button class="modal-btn primary" onclick="submitBook()">保存</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+function submitBook(){
+  const title = document.getElementById('m_bookTitle').value.trim();
+  if(!title){ toast('请输入书名'); return; }
+  const author = document.getElementById('m_bookAuthor').value.trim();
+  const catEl = document.querySelector('#m_bookCat .chip.active');
+  const cat = catEl ? catEl.textContent : BOOK_CATS[0];
+  const totalCh = parseInt(document.getElementById('m_bookChapters').value) || 0;
+  const books = Store.get('books', []);
+  // 生成章节名
+  const chapters = totalCh > 0 ? Array.from({length:totalCh},(_,i)=>'第'+(i+1)+'章') : [];
+  books.push({
+    id:'b_'+Date.now(), title, author, category:cat,
+    totalChapters:totalCh, chapters, doneChapters:[],
+    progress:0, notes:[], addedAt:Date.now(),
+  });
+  Store.set('books', books);
+  closeModal('bookModal');
+  toast('已添加');
+  renderBooks();
+}
+
+function showBookDetail(id){
+  const books = Store.get('books', []);
+  const b = books.find(x=>x.id===id);
+  if(!b) return;
+
+  let chaptersHtml = '';
+  if(b.chapters.length > 0){
+    chaptersHtml = '<div class="section-head">章节完成标记</div><div class="chapter-list">';
+    b.chapters.forEach((ch, i) => {
+      const done = b.doneChapters.includes(i);
+      chaptersHtml += `<div class="chapter-item ${done?'done':''}" onclick="toggleChapter('${id}',${i})">
+        <div class="chapter-check ${done?'done':''}"></div>
+        <span>${esc(ch)}</span>
+      </div>`;
+    });
+    chaptersHtml += '</div>';
+  } else {
+    chaptersHtml = '<div class="section-head">章节设置</div><div style="font-size:13px;color:var(--text-3)">尚未设置章节，可添加章节名称：</div>'+
+      '<div class="add-row" style="margin-top:8px"><input class="add-input" id="chInput" placeholder="输入章节名回车" onkeydown="if(event.key===\'Enter\')addChapter(\''+id+'\')"><button class="add-btn" onclick="addChapter(\''+id+'\')">+</button></div>';
+  }
+
+  let notesHtml = '<div class="section-head">读书笔记</div>';
+  if(b.notes.length === 0){
+    notesHtml += '<div style="font-size:13px;color:var(--text-3);padding:8px 0">暂无笔记</div>';
+  } else {
+    b.notes.forEach(n => {
+      notesHtml += `<div class="note-item">
+        <div class="note-date">${fmtDate(n.ts)}</div>
+        <div class="note-text">${esc(n.text)}</div>
+        <button class="note-del" onclick="delNote('${id}','${n.id}')">删除</button>
+      </div>`;
+    });
+  }
+  notesHtml += '<div class="add-row"><input class="add-input" id="noteInput" placeholder="记录读书笔记…" onkeydown="if(event.key===\'Enter\')addNote(\''+id+'\')"><button class="add-btn" onclick="addNote(\''+id+'\')">记</button></div>';
+
+  // 进度手动调整
+  const progressHtml = `
+    <div class="section-head">阅读进度</div>
+    <div style="display:flex;align-items:center;gap:10px">
+      <input type="range" id="progRange" min="0" max="100" value="${b.progress}" style="flex:1" oninput="document.getElementById('progVal').textContent=this.value+'%'">
+      <span id="progVal" style="font-size:14px;font-weight:600;width:48px;text-align:right">${b.progress}%</span>
+    </div>
+    <button class="add-btn" style="margin-top:8px;width:100%" onclick="saveProgress('${id}')">保存进度</button>
+  `;
+
+  const modal = `
+    <div class="modal-mask show" id="detailModal" onclick="if(event.target===this)closeModal('detailModal')">
+      <div class="modal">
+        <div class="modal-title">${esc(b.title)}</div>
+        <div style="text-align:center;font-size:13px;color:var(--text-3);margin-bottom:16px">${esc(b.author)} · ${b.category}</div>
+        ${progressHtml}
+        ${chaptersHtml}
+        ${notesHtml}
+        <div style="margin-top:16px">
+          <button class="modal-btn cancel" style="width:100%" onclick="delBook('${id}')" style="color:var(--urgent)">删除此书</button>
+        </div>
+        <div class="modal-actions" style="margin-top:10px">
+          <button class="modal-btn primary" onclick="closeModal('detailModal')">完成</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+function toggleChapter(bookId, chIdx){
+  const books = Store.get('books', []);
+  const b = books.find(x=>x.id===bookId);
+  if(!b) return;
+  const idx = b.doneChapters.indexOf(chIdx);
+  if(idx >= 0) b.doneChapters.splice(idx, 1);
+  else b.doneChapters.push(chIdx);
+  // 自动更新进度
+  if(b.chapters.length > 0){
+    b.progress = Math.round(b.doneChapters.length / b.chapters.length * 100);
+  }
+  Store.set('books', books);
+  // 重新渲染弹窗
+  showBookDetail(bookId);
+}
+
+function addChapter(bookId){
+  const input = document.getElementById('chInput');
+  const name = input.value.trim();
+  if(!name) return;
+  const books = Store.get('books', []);
+  const b = books.find(x=>x.id===bookId);
+  if(!b) return;
+  b.chapters.push(name);
+  Store.set('books', books);
+  showBookDetail(bookId);
+}
+
+function addNote(bookId){
+  const input = document.getElementById('noteInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const books = Store.get('books', []);
+  const b = books.find(x=>x.id===bookId);
+  if(!b) return;
+  b.notes.push({ id:'n_'+Date.now(), text, ts:Date.now() });
+  Store.set('books', books);
+  showBookDetail(bookId);
+}
+
+function delNote(bookId, noteId){
+  const books = Store.get('books', []);
+  const b = books.find(x=>x.id===bookId);
+  if(!b) return;
+  b.notes = b.notes.filter(n=>n.id!==noteId);
+  Store.set('books', books);
+  showBookDetail(bookId);
+}
+
+function saveProgress(bookId){
+  const books = Store.get('books', []);
+  const b = books.find(x=>x.id===bookId);
+  if(!b) return;
+  b.progress = parseInt(document.getElementById('progRange').value) || 0;
+  Store.set('books', books);
+  toast('进度已保存');
+  closeModal('detailModal');
+  renderBooks();
+}
+
+function delBook(id){
+  if(!confirm('确认删除此书？相关笔记也将删除。')) return;
+  let books = Store.get('books', []);
+  books = books.filter(b=>b.id!==id);
+  Store.set('books', books);
+  closeModal('detailModal');
+  toast('已删除');
+  renderBooks();
+}
+
+// ============================================================
+ // 页面4: 技能学习
+// ============================================================
+function renderSkills(){
+  const skills = Store.get('skills', getDefaultSkillProgress());
+  const container = document.getElementById('page-skills');
+
+  let html = '<div class="card"><div class="card-title">'+ICONS.skill+'学习打卡<span class="count">'+skills.reduce((s,sk)=>s+sk.logs.length,0)+' 次打卡</span></div>';
+
+  skills.forEach(s => {
+    const todayLog = s.logs.find(l => l.date === todayStr());
+    html += `
+      <div class="skill-card" style="padding:12px 0;border-bottom:1px solid var(--line-2)">
+        <div class="skill-head">
+          <div class="skill-name">
+            <span class="skill-dot" style="background:${s.color}"></span>
+            ${s.name}
+          </div>
+          <div class="skill-meta">${s.logs.length} 次 · ${s.lastDate?'最近 '+s.lastDate.slice(5):'未开始'}</div>
+        </div>
+        <div class="skill-actions">
+          <button class="skill-btn ${todayLog?'':''}" style="${todayLog?'background:var(--green-bg);color:var(--green)':''}" onclick="punchSkill('${s.id}')">${todayLog?'✓ 今日已打卡':'今日打卡'}</button>
+          <button class="skill-btn" onclick="showSkillLog('${s.id}')">查看记录</button>
+          <button class="skill-btn" onclick="addSkillNote('${s.id}')">添加笔记</button>
+        </div>
+        ${s.logs.slice(-3).reverse().map(l=>`<div class="skill-log">${l.date} ${l.note?'· '+esc(l.note):''}</div>`).join('')}
+      </div>`;
+  });
+  html += '</div>';
+
+  // 学习进度概览
+  html += '<div class="card"><div class="card-title">'+ICONS.skill+'学习进度概览</div>';
+  skills.forEach(s => {
+    const total = s.logs.length;
+    const bar = Math.min(total * 5, 100); // 每5次打卡涨一格，最多100
+    html += `
+      <div style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px">
+          <span>${s.name}</span>
+          <span style="color:var(--text-3)">${total} 次</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" style="width:${bar}%;background:${s.color}"></div></div>
+      </div>`;
+  });
+  html += '</div>';
+
+  container.innerHTML = html;
+}
+
+function punchSkill(id){
+  const skills = Store.get('skills', []);
+  const s = skills.find(x=>x.id===id);
+  if(!s) return;
+  const today = todayStr();
+  if(s.logs.find(l=>l.date===today)){ toast('今日已打卡'); return; }
+  s.logs.push({ date:today, note:'', ts:Date.now() });
+  s.lastDate = today;
+  Store.set('skills', skills);
+  toast('打卡成功！');
+  renderSkills();
+}
+
+function addSkillNote(id){
+  const modal = `
+    <div class="modal-mask show" id="skillNoteModal" onclick="if(event.target===this)closeModal('skillNoteModal')">
+      <div class="modal">
+        <div class="modal-title">添加学习笔记</div>
+        <div class="modal-field">
+          <label>笔记内容</label>
+          <textarea id="m_skillNote" placeholder="记录今日学习心得或要点…"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" onclick="closeModal('skillNoteModal')">取消</button>
+          <button class="modal-btn primary" onclick="submitSkillNote('${id}')">保存</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+function submitSkillNote(id){
+  const note = document.getElementById('m_skillNote').value.trim();
+  if(!note){ toast('请输入笔记'); return; }
+  const skills = Store.get('skills', []);
+  const s = skills.find(x=>x.id===id);
+  if(!s) return;
+  const today = todayStr();
+  // 如果今天没打卡，同时打卡
+  if(!s.logs.find(l=>l.date===today)){
+    s.logs.push({ date:today, note, ts:Date.now() });
+    s.lastDate = today;
+  } else {
+    // 追加到今日
+    const log = s.logs.find(l=>l.date===today);
+    log.note = log.note ? log.note + '；' + note : note;
+  }
+  Store.set('skills', skills);
+  closeModal('skillNoteModal');
+  toast('已记录');
+  renderSkills();
+}
+
+function showSkillLog(id){
+  const skills = Store.get('skills', []);
+  const s = skills.find(x=>x.id===id);
+  if(!s) return;
+  let logsHtml = '';
+  if(s.logs.length===0){
+    logsHtml = '<div style="text-align:center;color:var(--text-4);padding:20px">暂无记录</div>';
+  } else {
+    s.logs.slice().reverse().forEach(l => {
+      logsHtml += `<div class="note-item"><div class="note-date">${l.date}</div><div class="note-text">${l.note?esc(l.note):'打卡'}</div></div>`;
+    });
+  }
+  const modal = `
+    <div class="modal-mask show" id="skillLogModal" onclick="if(event.target===this)closeModal('skillLogModal')">
+      <div class="modal">
+        <div class="modal-title">${s.name} · 打卡记录</div>
+        ${logsHtml}
+        <div class="modal-actions">
+          <button class="modal-btn primary" onclick="closeModal('skillLogModal')">关闭</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+// ============================================================
+ // 页面5: 微型图书馆
+// ============================================================
+function renderLibrary(){
+  const container = document.getElementById('page-library');
+  container.innerHTML = `
+    <div class="card">
+      <div class="card-title">${ICONS.library}大纲领读</div>
+      <div style="font-size:13px;color:var(--text-2);line-height:1.7;margin-bottom:8px">
+        仅针对家中现有实体书提供导读，不推荐任何新书。选择分类查看领读内容。
+      </div>
+      <div class="chip-group" id="libCatChips">
+        ${BOOK_CATS.map((c,i)=>`<button class="chip ${i===0?'active':''}" onclick="showLibraryCat(${i})">${c.split('·')[0]}</button>`).join('')}
+      </div>
+      <div id="libCatContent" style="margin-top:12px"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">${ICONS.skill}vivo X100S Pro 拍摄参数</div>
+      ${getVivoParams()}
+    </div>
+
+    <div class="card">
+      <div class="card-title">${ICONS.skill}剪映古风调色实操</div>
+      ${getJianyingGuide()}
+    </div>
+
+    <div class="card">
+      <div class="card-title">${ICONS.skill}书法字帖联动练习</div>
+      ${getCalligraphyGuide()}
+    </div>
+
+    <div class="card">
+      <div class="card-title">${ICONS.shield}信息黑名单</div>
+      ${getBlacklist()}
+    </div>
+  `;
+  showLibraryCat(0);
+  renderBlacklist();
+}
+
+const LIBRARY_CONTENT = {
+  0: { // 心理学·心灵成长
+    title: '心理学·心灵成长',
+    books: [
+      { name:'《被讨厌的勇气》', guide:'阿德勒心理学对话体入门。核心：一切烦恼皆源于人际关系；课题分离是自由的前提。', points:['目的论而非原因论','课题分离','共同体感觉','自我接纳·他者信赖·他者贡献'], chapters:['第一夜：哲人与青年相遇','第二夜：原因论与目的论','第三夜：课题分离','第四夜：共同体感觉','第五夜：活在当下'], hard:'难点在于从"原因论"思维切换到"目的论"——不再追问"为什么"，而问"我想要什么"。' },
+      { name:'《蛤蟆先生去看心理医生》', guide:'以童话形式讲述心理咨询全过程。核心：情绪是选择的的结果，成人自我状态才能改变。', points:['儿童自我状态','父母自我状态','成人自我状态','人生坐标'], chapters:['初见咨询师','抑郁的蛤蟆','儿童自我状态','愤怒的表达','父母自我状态','成人自我状态','人生坐标与心理游戏'], hard:'难点是识别自己处于哪种自我状态，尤其在情绪激动时。' },
+    ]
+  },
+  1: { // 诗歌·文学审美
+    title: '诗歌·文学审美',
+    books: [
+      { name:'《飞鸟集》', guide:'泰戈尔短诗集。核心：以自然意象传达生命哲思，语言至简而意蕴至深。', points:['自然与人的合一','瞬间的永恒','爱的纯粹性','简练之美'], chapters:['夏·飞鸟','秋·落叶','冬·静寂','春·新生'], hard:'难点不在文字，在感受力——需慢读、反复品。' },
+      { name:'《海子诗全集》', guide:'海子诗歌全集。核心：以麦地、太阳、大海为核心意象，追求"神性"写作。', points:['麦地诗系列','太阳·七部书','短诗中的纯粹','土地与远方'], chapters:['短诗选读','麦地系列','太阳七部书节选','长诗·河流','远方诗篇'], hard:'长诗如《太阳·七部书》结构宏大，需对照注释反复读。' },
+    ]
+  },
+  2: { // 经典小说·社科传记
+    title: '经典小说·社科传记',
+    books: [
+      { name:'《百年孤独》', guide:'马尔克斯魔幻现实主义代表作。核心：布恩迪亚家族七代人的命运轮回，孤独是宿命也是选择。', points:['魔幻与现实交织','循环叙事结构','孤独的多种形态','拉美历史的隐喻'], chapters:['第一代 何塞·阿尔卡蒂奥','第二代 战争与爱情','第三代 乱伦与毁灭','第四代 蕾梅黛丝与香蕉公司','第五代与第六代 衰败','第七代 终结'], hard:'人物姓名高度重复，建议画家族树。' },
+      { name:'《人类简史》', guide:'赫拉利宏观历史叙事。核心：认知革命→农业革命→科学革命，虚构故事是人类协作的根基。', points:['认知革命与虚构故事','农业革命是陷阱还是进步','金钱·帝国·宗教三大统一力量','科学革命与未来'], chapters:['认知革命','农业革命','人类的融合统一','科学革命','后记'], hard:'需区分"事实"与"作者推论"，部分观点有争议。' },
+    ]
+  },
+  3: { // 绘画·动画·书法艺术
+    title: '绘画·动画·书法艺术',
+    books: [
+      { name:'《伯里曼人体结构》', guide:'伯里曼人体解剖经典。核心：以体块概括人体，强调动态与韵律而非细节描摹。', points:['体块概括法','重心与动态线','肌肉的韵律','比例系统'], chapters:['人体概览','头部与五官','躯干体块','四肢与关节','动态速写'], hard:'需大量速写实践，仅读不画无效。' },
+      { name:'《书法没有秘密》', guide:'寇克让书法论著。核心：书法学习的关键是"看"而非"练"，临帖须理解笔法逻辑。', points:['临帖的方法','笔法的本质','结字的规律','书法史的脉络'], chapters:['学书观念','临帖要义','笔法解密','结字原理','书史通览'], hard:'需配合实际临帖，仅理论无法体会。' },
+    ]
+  },
+  4: { // 天文·自然科普
+    title: '天文·自然科普',
+    books: [
+      { name:'《果壳中的宇宙》', guide:'霍金科普代表作。核心：用最简语言讲述相对论、量子力学、宇宙学前沿。', points:['相对论简述','量子力学基础','黑洞与霍金辐射','时间箭头','M理论与多重宇宙'], chapters:['相对论简史','时间的形状','宇宙的膨胀','量子引力','虫洞与时间旅行'], hard:'概念抽象，需配合图示慢读。' },
+      { name:'《寂静的春天》', guide:'蕾切尔·卡逊环保启蒙经典。核心：化学农药对生态系统的连锁破坏，警示人类对自然的傲慢。', points:['DDT的生态链效应','生物富集原理','生态系统的整体性','人与自然的关系'], chapters:['明天的寓言','不必要的灾难','人类的代价','超越科幻','另一条路'], hard:'数据较多，可跳读抓主线。' },
+    ]
+  },
+  5: { // 大佬认知·传记
+    title: '大佬认知·传记',
+    books: [
+      { name:'《乔布斯传》', guide:'艾萨克森执笔官方传记。核心：乔布斯的完美主义与产品哲学，以及他的矛盾人格。', points:['现实扭曲力场','产品即艺术','极简主义美学','Stay hungry stay foolish'], chapters:['早年与嬉皮士岁月','Apple的创立','被驱逐与NeXT','皮克斯岁月','回归苹果','iPhone时代','病与逝'], hard:'需区分"乔布斯神话"与"真实性格缺陷"。' },
+      { name:'《纳瓦尔宝典》', guide:'纳瓦尔·拉维坎特智慧集。核心：财富与幸福都是可习得的技能，杠杆与复利是关键。', points:['杠杆：代码·资本·劳动力·媒体','专长与复利','幸福是一种选择','阅读是终极元技能'], chapters:['财富篇','幸福篇','学习篇','哲学篇'], hard:'看似简单，践行极难——需内化为习惯。' },
+    ]
+  },
+  6: { // 写作表达提升
+    title: '写作表达提升',
+    books: [
+      { name:'《怎样写作》/《风格的要素》', guide:'斯特龙克经典写作指南。核心：删去一切冗余，简洁是力量。', points:['删去冗余词','主动语态优先','一句话一个重点','修订即写作'], chapters:['前言','用法规则','写作原则','常见错误','风格提醒'], hard:'难在执行——自己看不出自己的冗余。' },
+      { name:'《文心》', guide:'夏丏尊、叶圣陶合著。核心：以故事讲语文基础，读写一体。', points:['字词的精确使用','文章的结构','阅读的方法','修辞的节制'], chapters:['忽然做了大人','题目与内容','书信的写法','诗与散文','修辞一斑','文章的组织'], hard:'需配合实际写作练习。' },
+    ]
+  },
+  7: { // 摄影·视觉审美
+    title: '摄影·视觉审美',
+    books: [
+      { name:'《摄影的艺术》', guide:'布鲁斯·巴恩博摄影经典。核心：构图是主观表达，光线是摄影的语言。', points:['构图的主观性','光线的品质','预视觉化','后期与表达'], chapters:['构图基础','光线与曝光','色彩与色调','后期工作流','个人风格'], hard:'需大量拍摄实践，理论只是起点。' },
+      { name:'《论摄影》', guide:'苏珊·桑塔格文论。核心：摄影是观看的方式，也是权力的方式。', points:['摄影作为收集','相机即枪的隐喻','观看的伦理','影像与真实'], chapters:['在柏拉图的洞穴里','透过照片看美国','忧伤的物件','影像的世界','摄影的英雄主义'], hard:'哲理性强，需慢读细品。' },
+    ]
+  },
+  8: { // 自然生命认知
+    title: '自然生命认知',
+    books: [
+      { name:'《万物简史》', guide:'比尔·布莱森科普力作。核心：从宇宙大爆炸到人类出现，一部"万物"的通俗史。', points:['宇宙起源与地球形成','生命从何而来','进化论的证据','人类的出现'], chapters:['宇宙的诞生','地球的大小','生命的起源','细菌的世界','生命的历程','人类的崛起'], hard:'信息量大，可分章慢读。' },
+      { name:'《所罗门王的指环》', guide:'洛伦茨动物行为学经典。核心：以亲身观察讲述动物的智慧与情感，反对拟人化也反对机械化。', points:['刻印行为','攻击性的功能','动物的智慧','观察优于实验'], chapters:['动物的语言','刻印与本能','水族馆的秘密','同情与拟人','鼠与道德'], hard:'需保持观察的耐心，结论来自细节。' },
+    ]
+  },
+};
+
+function showLibraryCat(idx){
+  // 更新chip高亮
+  document.querySelectorAll('#libCatChips .chip').forEach((c,i)=>c.classList.toggle('active', i===idx));
+  const cat = LIBRARY_CONTENT[idx];
+  if(!cat) return;
+  let html = '';
+  cat.books.forEach(b => {
+    html += `
+      <div style="padding:12px 0;border-bottom:1px solid var(--line-2)">
+        <div style="font-size:15px;font-weight:600;margin-bottom:6px">${b.name}</div>
+        <div class="guide-block">
+          <div class="guide-label">大纲领读</div>
+          <div class="guide-content">${b.guide}</div>
+        </div>
+        <div class="guide-block">
+          <div class="guide-label">核心观点</div>
+          <div class="guide-content"><ul>${b.points.map(p=>'<li>'+p+'</li>').join('')}</ul></div>
+        </div>
+        <div class="guide-block">
+          <div class="guide-label">章节导读</div>
+          <div class="guide-content"><ul>${b.chapters.map(c=>'<li>'+c+'</li>').join('')}</ul></div>
+        </div>
+        <div class="guide-block">
+          <div class="guide-label">重难点</div>
+          <div class="guide-content" style="color:var(--text-2)">${b.hard}</div>
+        </div>
+      </div>`;
+  });
+  document.getElementById('libCatContent').innerHTML = html;
+}
+
+function getVivoParams(){
+  return `
+    <div class="guide-block">
+      <div class="guide-label">人像模式</div>
+      <div class="guide-content">
+        · 光圈：f/1.75 主摄，虚化效果设为"自然"<br>
+        · 美颜：级别1-2，保留皮肤质感<br>
+        · 人像风格：质感人像 / 经典人像<br>
+        · 建议距离：1.2-1.8米半身，0.8-1米特写
+      </div>
+    </div>
+    <div class="guide-block">
+      <div class="guide-label">风光/街拍</div>
+      <div class="guide-content">
+        · 超广角：f/2.0，注意边缘畸变<br>
+        · HDR：自动，逆光场景必开<br>
+        · 色彩模式：鲜明或质感，避免过饱和<br>
+        · 构图线：开启三分法辅助
+      </div>
+    </div>
+    <div class="guide-block">
+      <div class="guide-label">夜景</div>
+      <div class="guide-content">
+        · 夜景模式自动触发，手持2-3秒合成<br>
+        · 脚架模式：长曝光30秒，出片纯净度大幅提升<br>
+        · 月亮模式：长焦端5x以上，自动识别<br>
+        · 注意：高光区域避免过曝
+      </div>
+    </div>
+    <div class="guide-block">
+      <div class="guide-label">长焦/微距</div>
+      <div class="guide-content">
+        · 长焦：100mm等效端，适合压缩感构图<br>
+        · 微距：2cm对焦，花卉/纹理细节<br>
+        · 运动抓拍：快门优先1/1000s以上
+      </div>
+    </div>
+    <div class="guide-block">
+      <div class="guide-label">视频参数</div>
+      <div class="guide-content">
+        · 4K 60fps 日常，8K仅特殊场景<br>
+        · 防抖：标准模式，运动场景用超级防抖<br>
+        · LOG/HLG：后期调色用，日常不开<br>
+        · 电影模式：2.39:1宽幅，景深过渡自然
+      </div>
+    </div>
+  `;
+}
+
+function getJianyingGuide(){
+  return `
+    <div class="guide-block">
+      <div class="guide-label">基础调色思路</div>
+      <div class="guide-content">
+        古风调色核心：低饱和 + 暖偏黄/青绿 + 压高光 + 提阴影<br>
+        整体追求"绢本设色"的温润感，避免数码锐利。
+      </div>
+    </div>
+    <div class="guide-block">
+      <div class="guide-label">参数参考（起点）</div>
+      <div class="guide-content">
+        · 亮度：+5 ~ +10（整体微提）<br>
+        · 对比度：-10 ~ -15（降低锐利感）<br>
+        · 饱和度：-15 ~ -25（去鲜艳）<br>
+        · 色温：+8 ~ +15（偏暖黄）<br>
+        · 色调：-5 ~ +5（视场景微调）<br>
+        · 高光：-15 ~ -25（压天空/过曝区）<br>
+        · 阴影：+10 ~ +20（提暗部细节）<br>
+        · 锐化：-10（柔焦感）
+      </div>
+    </div>
+    <div class="guide-block">
+      <div class="guide-label">HSL精细调整</div>
+      <div class="guide-content">
+        · 红色：色相-5，饱和度-10（唇色自然）<br>
+        · 橙色：亮度+10（肤色提亮）<br>
+        · 绿色：色相+5偏黄，饱和度-15（树叶古韵）<br>
+        · 蓝色：饱和度-20，色相-5偏青（天空绢感）<br>
+        · 黄色：饱和度+5（暖调基石）
+      </div>
+    </div>
+    <div class="guide-block">
+      <div class="guide-label">滤镜叠加</div>
+      <div class="guide-content">
+        · 基础滤镜：青橙 / 复古 / 胶片，强度30-40%<br>
+        · 叠加纹理：胶片颗粒 轻度，暗角 轻度<br>
+        · 特效：光斑/漏光 适度，模拟胶片质感
+      </div>
+    </div>
+    <div class="guide-block">
+      <div class="guide-label">实操流程</div>
+      <div class="guide-content">
+        1. 先做基础调色（亮度/对比/饱和）<br>
+        2. 再做色温色调定基调<br>
+        3. HSL精修肤色与环境色<br>
+        4. 叠加滤镜与纹理<br>
+        5. 局部调整：人脸提亮、背景压暗<br>
+        6. 导出前对比原片，避免过度
+      </div>
+    </div>
+  `;
+}
+
+function getCalligraphyGuide(){
+  const books = Store.get('books', []);
+  const calligraphyBooks = books.filter(b => b.category.includes('书法') || b.title.includes('字帖') || b.title.includes('书法'));
+  let html = `
+    <div class="guide-block">
+      <div class="guide-label">联动说明</div>
+      <div class="guide-content">
+        书法练习与藏书板块联动。你的书法相关书籍会在此显示，点击即可跳转打卡。
+        练习要点：每日定时定量，先读帖后临写，单字反复胜过通篇掠过。
+      </div>
+    </div>
+  `;
+  if(calligraphyBooks.length > 0){
+    html += '<div class="guide-block"><div class="guide-label">我的书法类书籍</div><div class="guide-content"><ul>';
+    calligraphyBooks.forEach(b => {
+      html += `<li><a href="#" onclick="event.preventDefault();switchToBook('${b.id}')" style="color:var(--blue)">${b.title}</a> - 进度${b.progress}%</li>`;
+    });
+    html += '</ul></div></div>';
+  } else {
+    html += '<div class="guide-block"><div class="guide-content" style="color:var(--text-3)">暂未归档书法类书籍，可在藏书板块添加。</div></div>';
+  }
+  // 书法打卡快捷入口
+  html += `
+    <div class="guide-block">
+      <div class="guide-label">今日临摹打卡</div>
+      <div class="guide-content">
+        点击下方按钮直接跳转技能板块打卡"书法字帖临摹"：
+        <br><button class="skill-btn" style="margin-top:8px" onclick="goSkillPunch('s3')">去打卡</button>
+      </div>
+    </div>
+  `;
+  return html;
+}
+
+function switchToBook(id){
+  renderPage('books');
+  setTimeout(()=>showBookDetail(id), 100);
+}
+
+function goSkillPunch(id){
+  renderPage('skills');
+  setTimeout(()=>punchSkill(id), 100);
+}
+
+function getBlacklist(){
+  return `
+    <div style="font-size:13px;color:var(--text-2);line-height:1.7;margin-bottom:12px">
+      对标纳瓦尔、乔布斯、马斯克的信息摄入原则：<br>
+      · <strong>纳瓦尔</strong>：只读经典，不读新闻；信息消费如饮食，拒绝垃圾食品<br>
+      · <strong>乔布斯</strong>：专注极简，砍掉一切分心之物；直觉优先于噪音<br>
+      · <strong>马斯克</strong>：第一性原理思考，信息服务于具体问题，不漫无目的浏览
+    </div>
+    <div class="section-head">信息黑名单</div>
+    <div id="blList"></div>
+    <div class="add-row" style="margin-top:10px">
+      <input class="add-input" id="blInput" placeholder="添加屏蔽源，如：某短视频App">
+      <button class="add-btn" onclick="addBlacklist()">+</button>
+    </div>
+    <div class="section-head">信息白名单原则</div>
+    <div style="font-size:13px;color:var(--text-2);line-height:1.8">
+      · 长文 &gt; 短文，书籍 &gt; 文章<br>
+      · 主动搜索 &gt; 被动推送<br>
+      · 系统知识 &gt; 碎片信息<br>
+      · 原始来源 &gt; 二手转述<br>
+      · 每日固定时段集中处理信息<br>
+      · 睡前1小时断网阅读
+    </div>
+  `;
+}
+
+function renderBlacklist(){
+  const list = Store.get('blacklist', getDefaultBlacklist());
+  const el = document.getElementById('blList');
+  if(!el) return;
+  if(list.length === 0){
+    el.innerHTML = '<div style="font-size:13px;color:var(--text-3);padding:8px 0">暂无</div>';
+    return;
+  }
+  el.innerHTML = list.map(b => `
+    <div class="blacklist-item">
+      <div>
+        <div class="bl-name">${esc(b.name)}</div>
+        <div class="bl-reason">${esc(b.reason)}</div>
+      </div>
+      <button class="todo-del" onclick="delBlacklist('${b.id}')">${ICONS.trash}</button>
+    </div>
+  `).join('');
+}
+
+function getDefaultBlacklist(){
+  return [
+    { id:'bl1', name:'短视频无限刷', reason:'多巴胺成瘾，破坏深度注意力' },
+    { id:'bl2', name:'娱乐八卦推送', reason:'零信息量，纯噪音' },
+    { id:'bl3', name:'热搜榜单', reason:'被动投喂，与个人目标无关' },
+    { id:'bl4', name:'碎片化新闻流', reason:'焦虑放大，无行动价值' },
+    { id:'bl5', name:'社交媒体无限滚动', reason:'比较焦虑，时间黑洞' },
+  ];
+}
+
+function addBlacklist(){
+  const input = document.getElementById('blInput');
+  const name = input.value.trim();
+  if(!name) return;
+  const list = Store.get('blacklist', getDefaultBlacklist());
+  list.push({ id:'bl_'+Date.now(), name, reason:'自定义屏蔽项' });
+  Store.set('blacklist', list);
+  input.value = '';
+  renderBlacklist();
+  toast('已添加');
+}
+
+function delBlacklist(id){
+  let list = Store.get('blacklist', getDefaultBlacklist());
+  list = list.filter(b=>b.id!==id);
+  Store.set('blacklist', list);
+  renderBlacklist();
+}
+
+// ============================================================
+ // 隐私设置
+// ============================================================
+function openPrivacy(){
+  const modal = `
+    <div class="modal-mask show" id="privacyModal" onclick="if(event.target===this)closeModal('privacyModal')">
+      <div class="modal">
+        <div class="modal-title">${ICONS.shield} 隐私与数据</div>
+        <div class="privacy-content">
+          <p><strong>数据存储方式</strong></p>
+          <p>所有数据（待办、藏书、笔记、技能打卡记录等）均存储在你的手机本地（localStorage），不会上传至任何服务器。卸载应用或清除浏览器数据将删除全部记录。</p>
+          <p><strong>数据不用于模型训练</strong></p>
+          <p>本应用为纯本地离线应用，不包含任何数据上报、分析追踪或模型训练机制。你的阅读笔记、待办事项完全私密。</p>
+          <p><strong>离线使用</strong></p>
+          <p>首次加载后，应用可通过 Service Worker 离线运行。无需网络连接即可使用全部功能。</p>
+          <p><strong>数据导出</strong></p>
+          <p>建议定期导出备份。点击下方按钮可将全部数据导出为 JSON 文件。</p>
+          <p><strong>清除全部数据</strong></p>
+          <p>如需清空所有记录，可点击下方按钮（操作不可恢复）。</p>
+        </div>
+        <div class="modal-actions">
+          <button class="modal-btn cancel" onclick="exportData()">导出备份</button>
+          <button class="modal-btn cancel" onclick="importData()">导入</button>
+        </div>
+        <div class="modal-actions" style="margin-top:10px">
+          <button class="modal-btn primary" onclick="closeModal('privacyModal')">知道了</button>
+        </div>
+        <div style="margin-top:10px;text-align:center">
+          <button onclick="clearAllData()" style="font-size:12px;color:var(--urgent);padding:8px">清除全部数据</button>
+        </div>
+      </div>
+    </div>`;
+  document.getElementById('modalContainer').innerHTML = modal;
+}
+
+function exportData(){
+  const data = {};
+  for(let i=0;i<localStorage.length;i++){
+    const k = localStorage.key(i);
+    if(k.startsWith('wb_')) data[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify(data,null,2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'workbench-backup-'+todayStr()+'.json';
+  a.click();
+  toast('已导出');
+}
+
+function importData(){
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try{
+        const data = JSON.parse(ev.target.result);
+        Object.keys(data).forEach(k => localStorage.setItem(k, data[k]));
+        toast('导入成功');
+        closeModal('privacyModal');
+        renderPage(currentPage);
+      }catch(err){ toast('文件格式错误'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+function clearAllData(){
+  if(!confirm('确认清除全部数据？此操作不可恢复！')) return;
+  if(!confirm('再次确认：所有待办、藏书、笔记将被删除。')) return;
+  for(let i=localStorage.length-1;i>=0;i--){
+    const k = localStorage.key(i);
+    if(k.startsWith('wb_')) localStorage.removeItem(k);
+  }
+  initData();
+  closeModal('privacyModal');
+  toast('已清除');
+  renderPage(currentPage);
+}
+
+// ============================================================
+ // 工具
+// ============================================================
+function esc(s){
+  if(s==null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function closeModal(id){
+  const el = document.getElementById(id);
+  if(el) el.remove();
+}
+
+// ============================================================
+ // 初始化
+// ============================================================
+function init(){
+  initData();
+  // 初始化黑名单
+  if(!Store.get('blacklist')) Store.set('blacklist', getDefaultBlacklist());
+
+  // 渲染底部导航
+  const tabbar = document.getElementById('tabbar');
+  tabbar.innerHTML = TABS.map(t => `
+    <div class="tab-item" onclick="renderPage('${t.id}')">
+      ${t.icon}
+      <span>${t.label}</span>
+    </div>
+  `).join('');
+
+  // 日期
+  document.getElementById('topDate').textContent = weekDay();
+
+  // 渲染首页
+  renderPage('todo');
+
+  // 请求通知权限
+  if('Notification' in window && Notification.permission === 'default'){
+    // 延迟请求，避免打扰
+    setTimeout(()=>Notification.requestPermission(), 3000);
+  }
+
+  // 启动提醒检查
+  scheduleReminderCheck();
+
+  // 每分钟更新一次日期显示
+  setInterval(()=>{
+    document.getElementById('topDate').textContent = weekDay();
+  }, 60000);
+}
+
+document.addEventListener('DOMContentLoaded', init);
+
+</script>
+</body>
+</html>
